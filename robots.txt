@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO: Agregar sitemap.xml con el dominio definitivo al publicar.
