@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+MAPA DEL SITIO — LUZ Y VIDA
+[01] HEAD: SEO técnico/local, Open Graph, Favicon y datos estructurados JSON-LD
+[02] HEADER: Marca y navegación principal accesible (móvil y escritorio)
+[03] HERO: Presentación principal, cobertura en Bogotá y acción directa por WhatsApp
+[04] SERVICIOS: Servicios de enfermería domiciliaria y hospitalaria (administrados en js/content.js)
+[05] NOSOTROS: Enfoque de atención y bloques pendientes de Misión, Visión, Objetivos y Experiencia
+[06] TESTIMONIOS: Sección preparada (oculta hasta recibir testimonios verificados del cliente)
+[07] CONTACTO: Dirección en Bogotá, horario 24 horas, mapa, teléfono, WhatsApp, correo e Instagram
+[08] FOOTER: Cierre institucional, navegación rápida y datos de contacto
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luz y Vida | Servicios de Enfermería en Bogotá 24 Horas</title>
+  <meta
+    name="description"
+    content="Servicios de enfermería domiciliaria y hospitalaria en Bogotá las 24 horas, los 7 días de la semana. Cuidado de adulto mayor, cuidados postoperatorios, curaciones, monitoreo y reclamación de medicamentos."
+  />
+  <meta name="robots" content="index, follow" />
+
+  <!-- TODO [PENDIENTE CLIENTE]: Actualizar canonical cuando se confirme el dominio definitivo de producción -->
+  <!-- <link rel="canonical" href="https://www.enfermerialuzyvida.co/" /> -->
+
+  <!-- Favicon SVG ligero acorde a la paleta azul aguamarino -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Luz y Vida" />
+  <meta property="og:title" content="Luz y Vida | Servicios de Enfermería en Bogotá 24 Horas" />
+  <meta
+    property="og:description"
+    content="Auxiliares de enfermería capacitados para el cuidado de adultos mayores, pacientes en recuperación y acompañamiento profesional en casa en Bogotá."
+  />
+
+  <!-- Tipografías legibles con soporte completo para español -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Datos estructurados Schema.org (solo información confirmada en ficha) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "Luz y Vida",
+      "description": "Servicios de enfermería domiciliaria y hospitalaria en Bogotá las 24 horas, los 7 días de la semana. Auxiliares de enfermería capacitados para el cuidado de adultos mayores, pacientes en recuperación y personas que requieren atención y acompañamiento profesional en casa.",
+      "telephone": "+573153333618",
+      "email": "marligonto@hotmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle 21 No 30 52",
+        "addressLocality": "Bogotá",
+        "addressCountry": "CO"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Bogotá"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "hasMap": "https://maps.app.goo.gl/p7ja4QTbSsXYsYfC6",
+      "sameAs": [
+        "https://www.instagram.com/martyk.g/"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- [02] HEADER: Marca y navegación principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Luz y Vida - Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20" />
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Luz y Vida</strong>
+          <span>Servicios de Enfermería</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <!-- El enlace a Testimonios se activa automáticamente cuando existan testimonios verificados en js/content.js -->
+          <li id="nav-testimonios-item" hidden><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a
+          class="btn btn-header-cta"
+          data-whatsapp-link
+          data-track-location="header"
+          href="https://wa.me/573153333618?text=Hola%20Luz%20y%20Vida%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20enfermer%C3%ADa."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp 24/7
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- [03] HERO: Presentación principal y conversión directa -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Atención presencial en Bogotá · 24 horas</p>
+          <h1 id="hero-title">Servicios de enfermería domiciliaria y hospitalaria en Bogotá las 24 horas, los 7 días de la semana</h1>
+          <p class="hero-lead prose">
+            Auxiliares de enfermería capacitados para el cuidado de adultos mayores, pacientes en recuperación y personas que requieren atención y acompañamiento profesional en casa.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              data-whatsapp-link
+              data-track-location="hero"
+              href="https://wa.me/573153333618?text=Hola%20Luz%20y%20Vida%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20enfermer%C3%ADa."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+            <a
+              class="btn btn-secondary"
+              data-phone-link
+              data-track-location="hero"
+              href="tel:+573153333618"
+            >
+              Llamar: +57 315 333 3618
+            </a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="fact-item">
+              <dt>Cobertura</dt>
+              <dd>Bogotá (atención presencial)</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Disponibilidad</dt>
+              <dd>24 horas, 7 días a la semana</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Dirigido a</dt>
+              <dd>Pacientes y familiares</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!--
+        [IMAGEN PRINCIPAL HERO]
+        EDICIÓN: Reemplazar 'assets/images/foto1-equipo.jpg' con la fotografía real (foto1) una vez exportada y optimizada.
+        -->
+        <figure class="hero-media">
+          <div class="media-frame media-frame--hero">
+            <img
+              src="assets/images/foto1-equipo.svg"
+              alt="Equipo de auxiliares de enfermería de Luz y Vida"
+              width="720"
+              height="540"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="media-caption">
+            <!-- TODO [PENDIENTE CLIENTE]: Reemplazar marcador visual por foto1 real del equipo -->
+            Archivo asignado: foto1 (Equipo de enfermería Luz y Vida)
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- [04] SERVICIOS: Lista administrada desde js/content.js -->
+    <!--
+    [SECCIÓN: SERVICIOS]
+    EDICIÓN: Los textos y fotografías de servicios se administran en js/content.js (arreglo 'services').
+    Para agregar o editar un servicio, modifica ese archivo sin tocar el HTML.
+    -->
+    <section class="section section--surface" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Nuestros servicios</p>
+          <h2 id="servicios-title">Atención y acompañamiento profesional en casa y hospital</h2>
+          <p class="section-intro prose">
+            Servicios diseñados para pacientes y familiares de pacientes que necesiten cuidado de auxiliares de enfermería en Bogotá.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- [05] NOSOTROS: Información institucional y bloques solicitados en la ficha -->
+    <!--
+    [SECCIÓN: NOSOTROS]
+    EDICIÓN: Los bloques de Misión, Visión, Objetivos y Experiencia se gestionan en js/content.js (objeto 'aboutBlocks').
+    Cuando el cliente entregue los textos definitivos, reemplaza los valores pendientes en js/content.js.
+    -->
+    <section class="section section--tinted" id="nosotros" aria-labelledby="nosotros-title">
+      <div class="container about-layout">
+        <div class="about-main">
+          <p class="section-kicker">Nosotros</p>
+          <h2 id="nosotros-title">Luz y Vida · Servicios de Enfermería</h2>
+          <p class="prose">
+            Contamos con auxiliares de enfermería capacitados para el cuidado de adultos mayores, pacientes en recuperación y personas que requieren atención y acompañamiento profesional en casa en Bogotá, con disponibilidad las 24 horas.
+          </p>
+
+          <figure class="about-media">
+            <div class="media-frame media-frame--wide">
+              <img
+                src="assets/images/foto3-cuidado-salon.svg"
+                alt="Acompañamiento y cuidado cálido en el hogar"
+                width="800"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="media-caption">
+              <!-- TODO [PENDIENTE CLIENTE]: Reemplazar marcador visual por foto3 real (Cuidado cálido en el salón) -->
+              Archivo asignado: foto3 (Cuidado cálido en el hogar)
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="about-pillars" id="about-pillars"></div>
+      </div>
+    </section>
+
+    <!-- [06] TESTIMONIOS: Sección solicitada en ficha, oculta mientras no existan testimonios verificados -->
+    <!--
+    [SECCIÓN: TESTIMONIOS]
+    EDICIÓN: Agregar testimonios reales y verificados en js/content.js (arreglo 'testimonials').
+    Mientras el arreglo esté vacío, esta sección permanece oculta para evitar contenido ficticio.
+    -->
+    <section class="section section--surface" id="testimonios" aria-labelledby="testimonios-title" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Testimonios</p>
+          <h2 id="testimonios-title">Experiencias de pacientes y familias</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- [07] CONTACTO: Ubicación, horario 24 horas y canales confirmados -->
+    <section class="section section--surface" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="section-kicker">Contacto</p>
+          <h2 id="contacto-title">Canales directos de atención en Bogotá</h2>
+          <p class="prose">
+            Comunícate por WhatsApp, llamada telefónica o correo electrónico para coordinar atención presencial en Bogotá.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">WhatsApp y teléfono principal</span>
+              <a
+                class="contact-value"
+                data-whatsapp-link
+                data-track-location="contact_list"
+                href="https://wa.me/573153333618?text=Hola%20Luz%20y%20Vida%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20enfermer%C3%ADa."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +57 315 333 3618 (Abrir WhatsApp)
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">Llamada directa</span>
+              <a
+                class="contact-value"
+                data-phone-link
+                data-track-location="contact_list"
+                href="tel:+573153333618"
+              >
+                +57 315 333 3618
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">Correo electrónico</span>
+              <a
+                class="contact-value"
+                data-email-link
+                data-track-location="contact_list"
+                href="mailto:marligonto@hotmail.com"
+              >
+                marligonto@hotmail.com
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">Dirección y ciudad</span>
+              <span class="contact-value">Calle 21 No 30 52, Bogotá</span>
+            </li>
+            <li>
+              <span class="contact-label">Horario de atención</span>
+              <span class="contact-value">24 horas (atención presencial)</span>
+            </li>
+            <li>
+              <span class="contact-label">Instagram</span>
+              <a
+                class="contact-value"
+                data-social-link
+                data-track-location="contact_list"
+                href="https://www.instagram.com/martyk.g/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @martyk.g
+              </a>
+            </li>
+          </ul>
+
+          <div class="contact-actions">
+            <a
+              class="btn btn-primary"
+              data-whatsapp-link
+              data-track-location="contact_cta"
+              href="https://wa.me/573153333618?text=Hola%20Luz%20y%20Vida%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20enfermer%C3%ADa."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contactar por WhatsApp
+            </a>
+            <a
+              class="btn btn-secondary"
+              data-directions-link
+              data-track-location="contact_cta"
+              href="https://maps.app.goo.gl/p7ja4QTbSsXYsYfC6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver ubicación en Google Maps
+            </a>
+          </div>
+        </div>
+
+        <aside class="location-card" aria-label="Ubicación en Bogotá">
+          <div class="location-card-body">
+            <span class="badge-24h">Disponible 24 horas</span>
+            <h3>Sede y cobertura en Bogotá</h3>
+            <p><strong>Dirección:</strong> Calle 21 No 30 52, Bogotá</p>
+            <p><strong>Modalidad:</strong> Solo presencial</p>
+            <p><strong>Responsable:</strong> Alison Cardona</p>
+            <a
+              class="btn btn-outline-light"
+              data-directions-link
+              data-track-location="location_card"
+              href="https://maps.app.goo.gl/p7ja4QTbSsXYsYfC6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir ruta en Google Maps
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- [08] FOOTER: Cierre visual con contraste intencional -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">Luz y Vida</p>
+        <p class="footer-desc">
+          Servicios de enfermería domiciliaria y hospitalaria en Bogotá las 24 horas, los 7 días de la semana.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Contacto</h2>
+        <ul class="footer-links">
+          <li>Calle 21 No 30 52, Bogotá</li>
+          <li>Horario: 24 horas</li>
+          <li><a href="tel:+573153333618">+57 315 333 3618</a></li>
+          <li><a href="mailto:marligonto@hotmail.com">marligonto@hotmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/martyk.g/" target="_blank" rel="noopener noreferrer">
+              Instagram (@martyk.g)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Luz y Vida · Servicios de Enfermería · Bogotá.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

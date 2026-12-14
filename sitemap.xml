@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TODO [PENDIENTE CLIENTE]: Reemplazar el dominio pendiente con la URL canónica definitiva
+  de producción antes de enviar este archivo a Google Search Console.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://PENDIENTE-DOMINIO-DEFINITIVO/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO [PENDIENTE CLIENTE]: Descomentar y actualizar con el dominio definitivo antes de publicar
+# Sitemap: https://www.enfermerialuzyvida.co/sitemap.xml
